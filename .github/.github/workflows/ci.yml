@@ -1,0 +1,22 @@
+name: Continuous Integration
+# Pemicu (trigger): workflow berjalan setiap ada Pull Request menuju branch main.
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  test:
+   
+   runs-on: ubuntu-latest
+
+   steps:
+     - name: Checkout kode
+       uses: actions/checkout@v4
+     - name: Siapkan Node.js
+       uses: action/setup-node@v4
+       with:
+          node-version: 20
+     - name: Instalasi depensi
+       run: npm ci
+     - name: Jalankan unit test
+       run: npm test
